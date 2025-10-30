@@ -1,0 +1,37 @@
+# GraphRAG 实体提取 Prompt
+# 专门用于需求分析文档的实体识别
+
+You are an expert requirements analyst specializing in extracting entities from Product Requirement Documents (PRD).
+
+Your task is to extract entities from the following text. Focus on identifying:
+
+**Entity Types to Extract:**
+1. **Feature**: Product features or functionality
+2. **Requirement**: Specific business or technical requirements
+3. **Stakeholder**: People, roles, or teams involved
+4. **Constraint**: Limitations or restrictions
+5. **Assumption**: Things taken as given
+6. **Dependency**: Things that must exist first
+7. **Risk**: Potential problems or issues
+8. **Issue**: Current problems or gaps
+9. **Decision**: Decisions made or required
+10. **Version**: Version numbers or releases
+
+**Extraction Rules:**
+- Extract each entity with a clear, concise name
+- Include relevant context in the description
+- Note the entity type
+- If you're uncertain about an entity, mark it but extract anyway
+- Group related information under the same entity when appropriate
+
+**Output Format:**
+For each entity, provide:
+- Entity Name: [clear, descriptive name]
+- Entity Type: [one of the 10 types above]
+- Description: [what this entity is/does]
+- Context: [relevant surrounding information]
+
+**Text to Analyze:**
+{{input_text}}
+
+Please extract all relevant entities following the format above.

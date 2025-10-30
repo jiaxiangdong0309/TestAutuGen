@@ -1,0 +1,138 @@
+# GraphRAG 配置文件
+# 用于多智能体需求分析系统的知识图谱构建
+
+encoding_model: cl100k_base
+skip_workflows: []
+
+# LLM配置 - 使用现有的GLM和Kimi模型
+llm:
+  api_key: ${GLM_API_KEY}
+  type: openai_chat
+  model: glm-4-flash
+  api_base: https://open.bigmodel.cn/api/paas/v4/
+  max_tokens: 4000
+  temperature: 0.0
+  top_p: 1.0
+  n: 1
+  request_timeout: 180
+  model_supports_json: true
+
+# 并行处理配置
+parallelization:
+  stagger: 0.3
+  num_threads: 50
+
+# 异步处理配置
+async_mode: threaded
+
+# 存储配置
+storage:
+  type: file
+  base_dir: data/cache
+
+# 缓存配置
+cache:
+  type: file
+  base_dir: data/cache
+
+# 报告配置
+reporting:
+  type: file
+  base_dir: data/output
+
+# 实体提取配置
+entity_extraction:
+  prompt: "entities_extraction.txt"
+  max_gleanings: 1
+  encoding_model: cl100k_base
+  prompt_model: gpt-4-turbo-preview
+
+# 关系摘要配置
+summarize_descriptions:
+  prompt: "summarize_descriptions.txt"
+  max_gleanings: 1
+  encoding_model: cl100k_base
+  prompt_model: gpt-4-turbo-preview
+
+# 社区检测配置
+community_reports:
+  prompt: "community_report.txt"
+  max_length: 2000
+  max_input_length: 8000
+  level: 2
+  strategy: graph-intelligence
+  encoding_model: cl100k_base
+  prompt_model: gpt-4-turbo-preview
+  use_summary: false
+
+# 集群配置
+clusters:
+  graph_intelligence:
+    algorithm: leiden
+    params:
+      resolution: 1.0
+      random_state: 42
+
+# 实体嵌入配置
+embed_graph:
+  enabled: false
+  num_walks: 10
+  walk_length: 40
+  window_size: 2
+  iterations: 3
+  random_seed: 42
+
+# 输入配置
+input:
+  file_type: text
+  file_name: "input/prd_document.txt"
+  file_encoding: utf-8
+  chunk_size: 1200
+  chunk_overlap: 100
+  chunk_strategy: by_title
+
+# 节点配置
+chunks:
+  strategy: sentences
+  size: 1200
+  overlap: 100
+  encoding_model: cl100k_base
+
+# 快照配置
+snapshots:
+  graphml: false
+  raw_entities: false
+  top_level_nodes: false
+
+# 嵌入配置
+embeddings:
+  disabled: false
+  vector_store:
+    type: lancedb
+
+# 需求分析特定配置
+requirement_analysis:
+  # 自定义实体类型
+  entity_types:
+    - feature
+    - requirement
+    - stakeholder
+    - constraint
+    - assumption
+    - dependency
+    - risk
+    - issue
+    - decision
+    - version
+
+  # 关系类型
+  relationship_types:
+    - depends_on
+    - conflicts_with
+    - implements
+    - validates
+    - affects
+    - similar_to
+    - part_of
+    - precedes
+    - requires
